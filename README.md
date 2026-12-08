@@ -78,11 +78,11 @@ mysql -u root -p < sql/schema.sql
 
 This creates the `ticket_booking_db` database, all tables, and seeds demo data including routes, schedules, and seats.
 
-### 3. Configure Database Connection
+### 3. Configure Database Connection via .env
 
-Edit `src/main/java/com/ticketbooking/util/DBConnection.java`:
+Edit `.env`:
 
-```java
+```
 private static final String DB_URL      = "jdbc:mysql://localhost:3306/ticket_booking_db?useSSL=false&serverTimezone=UTC";
 private static final String DB_USER     = "root";
 private static final String DB_PASSWORD = "your_password_here";  // change this
@@ -148,11 +148,10 @@ All HTTP requests hit `/app?action=<name>`. The FrontController dispatches to th
 
 ## Security Notes
 
-- Passwords are stored as SHA-256(salt + password) with a random 16-byte salt
+- Passwords are stored as Bycrypt(salt + password) with a random 16-byte salt
 - Session-based authentication; protected routes redirect to login
 - Seat booking uses SELECT FOR UPDATE to prevent race conditions and double booking
 - All database operations use PreparedStatement to prevent SQL injection
-- For production, replace SHA-256 with BCrypt and add CSRF token support
 
 ## Database Schema (Quick Reference)
 
